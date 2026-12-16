@@ -1,0 +1,454 @@
+
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#b9e8d7">
+
+  <title>Ligushko & Ligushka</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+  <!-- HEADER -->
+  <header class="topbar">
+
+    <button class="brand" data-screen="home" aria-label="Torna alla home">
+      🐸
+      <span>Ligushko <i>&</i> Ligushka</span>
+    </button>
+
+    <div class="wallet">
+      🪙 <strong id="coin-count">30</strong>
+    </div>
+
+  </header>
+
+
+  <main>
+
+    <!-- ================================= -->
+    <!-- HOME SCREEN                       -->
+    <!-- ================================= -->
+
+    <section id="home-screen" class="screen active">
+
+      <div class="hero">
+
+        <div class="sparkle s1">✦</div>
+        <div class="sparkle s2">✧</div>
+
+        <!-- I pupazzi vengono inseriti dal JavaScript -->
+        <div class="frog-pair" id="home-frog-pair">
+
+          <div class="start-frog" id="home-ligushko"></div>
+          <div class="start-frog" id="home-ligushka"></div>
+
+        </div>
+
+        <p class="eyebrow">
+          UN'AVVENTURA PER ROSPI
+        </p>
+
+        <h1>
+          Ligushko <span>&</span><br>
+          Ligushka
+        </h1>
+
+        <p class="intro">
+          Due rospi grandi grandi, <br>
+          in un mondo piccolo piccolo.
+        </p>
+
+        <button type="button" class="primary big" id="start-game">
+         Inizia l'avventura <span>→</span>
+        </button>
+
+        <button class="secondary" data-screen="flies">
+          🪰 Vai a catturare mosche
+        </button>
+
+      </div>
+
+      <p class="tiny-note">
+        Aiuta i rospi a raggiungersi, un turno alla volta.
+      </p>
+
+    </section>
+
+
+
+    <!-- ================================= -->
+    <!-- WORLD SCREEN                      -->
+    <!-- ================================= -->
+
+    <section id="world-screen" class="screen">
+
+      <div class="section-heading">
+
+        <div>
+          <p class="eyebrow">WORLD TOUR</p>
+          <h2 id="turn-title">È il turno di Ligushko!</h2>
+        </div>
+
+        <div class="turn-pill" id="turn-pill">
+          TURNO 1
+        </div>
+
+      </div>
+
+
+      <!-- MISSION CARD -->
+
+      <div class="mission-card">
+
+        <div class="mission-frogs">
+
+          <span id="traveller-emoji"></span>
+
+          <span class="dotted-line">
+            ··········
+          </span>
+
+          <span id="target-emoji"></span>
+
+        </div>
+
+        <div>
+
+          <strong id="mission-text">
+            Raggiungi il tuo rospetto!
+          </strong>
+
+          <p id="mission-sub">
+            Scegli un paese confinante per iniziare il viaggio.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- WORLD MAP -->
+
+      <div class="map-wrap">
+
+        <div class="map-label">
+
+          <span>🌍 MAPPA DEL MONDO</span>
+
+          <span>
+            Tocca un paese per viaggiare
+          </span>
+
+        </div>
+
+
+        <!-- Il globo viene disegnato dal JavaScript -->
+
+        <svg
+          id="world-map"
+          viewBox="0 0 920 610"
+          role="img"
+          aria-label="Mappamondo illustrato con paesi e percorsi"
+          preserveAspectRatio="xMidYMid meet"
+        >
+
+          <g id="route-lines"></g>
+
+          <g id="country-nodes"></g>
+
+        </svg>
+
+
+        <!-- LEGEND -->
+
+        <div class="map-legend">
+
+          <span>
+            <i class="dot you"></i>
+            Il tuo rospo
+          </span>
+
+          <span>
+            <i class="dot target"></i>
+            Da raggiungere
+          </span>
+
+          <span>
+            <i class="dot path"></i>
+            Percorso
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- TRAVEL INFORMATION -->
+
+      <div class="travel-panel">
+
+        <div>
+
+          <span class="muted">
+            POSIZIONE ATTUALE
+          </span>
+
+          <strong id="current-country">
+            Italia 🇮🇹
+          </strong>
+
+        </div>
+
+
+        <div>
+
+          <span class="muted">
+            DESTINAZIONE
+          </span>
+
+          <strong id="destination-country">
+            Giappone 🇯🇵
+          </strong>
+
+        </div>
+
+
+        <div>
+
+          <span class="muted">
+            COSTO DEL VIAGGIO
+          </span>
+
+          <strong id="trip-cost">
+            0 🪙
+          </strong>
+
+        </div>
+
+      </div>
+
+
+      <!-- ACTIONS -->
+
+      <div class="action-row">
+
+        <button class="secondary" data-screen="flies">
+          🪰 Raccogli monete
+        </button>
+
+        <button class="primary" id="finish-turn" disabled>
+          Raggiungi! <span>→</span>
+        </button>
+
+      </div>
+
+
+      <p class="helper" id="map-hint">
+        Scegli un paese collegato alla tua posizione.
+        Ogni tappa costa 5 monete.
+      </p>
+
+    </section>
+
+
+
+    <!-- ================================= -->
+    <!-- FLY GAME SCREEN                   -->
+    <!-- ================================= -->
+
+    <section id="flies-screen" class="screen">
+
+      <div class="section-heading">
+
+        <div>
+          <p class="eyebrow">MINIGIOCO</p>
+          <h2>Acchiappa le mosche!</h2>
+        </div>
+
+        <div class="turn-pill">
+          +5 🪙 / MOSCA
+        </div>
+
+      </div>
+
+
+      <!-- FLY INTRO -->
+
+      <div class="fly-intro">
+
+        <div class="mini-frog" id="fly-frog">
+
+          <!-- Pupazzo inserito dal JavaScript -->
+
+        </div>
+
+        <div>
+
+          <strong>Gnam gnam!</strong>
+
+          <p>
+            Acchiappa più mosche che puoi in 20 secondi.
+            Toccale o cliccaci sopra!
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- SCORE -->
+
+      <div class="fly-stats">
+
+        <span>
+          ⏱ <strong id="timer">20</strong>s
+        </span>
+
+        <span>
+          🪰 <strong id="fly-score">0</strong>
+        </span>
+
+        <span>
+          🪙 <strong id="fly-earned">0</strong>
+        </span>
+
+      </div>
+
+
+      <!-- SWAMP / POND -->
+
+      <div id="pond" class="pond">
+
+        <!-- Decorazioni dello stagno inserite dal JavaScript -->
+
+        <div class="pond-decoration-container"></div>
+
+
+        <!-- Ninfee e personaggio -->
+
+        <div class="lily" id="pond-frog">
+
+          <!-- Pupazzo inserito dal JavaScript -->
+
+        </div>
+
+
+        <!-- Messaggio del minigioco -->
+
+        <div class="pond-hint" id="pond-hint">
+          Premi “Inizia” per giocare!
+        </div>
+
+      </div>
+
+
+      <!-- ACTIONS -->
+
+      <div class="action-row">
+
+        <button class="secondary" data-screen="world">
+          ← Torna al viaggio
+        </button>
+
+        <button class="primary" id="start-flies">
+          Inizia a giocare!
+        </button>
+
+      </div>
+
+
+      <p class="helper">
+        Le mosche dorate ✨ valgono 20 monete.
+        Il bottino viene aggiunto al tuo portafoglio
+        alla fine della partita.
+      </p>
+
+    </section>
+
+
+
+    <!-- ================================= -->
+    <!-- RESULT SCREEN                     -->
+    <!-- ================================= -->
+
+    <section id="result-screen" class="screen">
+
+      <div class="result-card">
+
+
+        <!-- I due pupazzi vengono inseriti dal JavaScript -->
+
+        <div class="result-art" id="result-frogs">
+
+          <div id="result-ligushko"></div>
+
+          <div id="result-ligushka"></div>
+
+        </div>
+
+
+        <p class="eyebrow">
+          MISSIONE COMPLETATA
+        </p>
+
+        <h2>
+          Finalmente insieme!
+        </h2>
+
+        <p id="result-copy">
+          I due rospetti si sono ritrovati!
+        </p>
+
+
+        <div class="result-stats">
+
+          <span>Monete spese</span>
+
+          <strong id="spent-result">
+            0 🪙
+          </strong>
+
+        </div>
+
+
+        <button class="primary big" id="next-turn">
+          Prossimo turno →
+        </button>
+
+        <button class="secondary" data-screen="home">
+          Torna alla home
+        </button>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+    Fatto con <span>♥</span> e un numero spropositato di mosche.
+  </footer>
+
+</div>
+
+
+<!-- GAME LOGIC -->
+
+<script src="game.js"></script>
+
+</body>
+</html>
